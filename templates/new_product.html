@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Register Product | AgriTrace{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Register agricultural product</h1>
+<form method="post" class="card card-body shadow-sm">
+  <div class="row g-3">
+    <div class="col-md-6"><label class="form-label">Product name *</label><input class="form-control" name="name" required placeholder="Tomato"></div>
+    <div class="col-md-6"><label class="form-label">Variety</label><input class="form-control" name="variety" placeholder="Hybrid"></div>
+    <div class="col-md-6"><label class="form-label">Farmer name *</label><input class="form-control" name="farmer" required placeholder="Ravi Kumar"></div>
+    <div class="col-md-6"><label class="form-label">Farm location</label><input class="form-control" name="farm_location" placeholder="Ongole, Andhra Pradesh"></div>
+    <div class="col-md-6"><label class="form-label">Harvest date</label><input class="form-control" type="date" name="harvest_date"></div>
+  </div>
+  <div class="mt-4"><button class="btn btn-success">Register and add to blockchain</button> <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Cancel</a></div>
+</form>
+{% endblock %}

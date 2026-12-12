@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Blockchain Verification | AgriTrace{% endblock %}
+{% block content %}
+<h1 class="h3">Blockchain integrity verification</h1>
+<div class="alert {{ 'alert-success' if valid else 'alert-danger' }}"><b>{{ 'VALID' if valid else 'TAMPERING DETECTED' }}</b> — {{ message }}</div>
+<p class="text-muted">Each block stores a SHA-256 hash and the previous block's hash. Changing block data causes its calculated hash to differ.</p>
+<div class="d-flex gap-2 flex-wrap mb-3">
+  <a class="btn btn-outline-secondary" href="{{ url_for('verify') }}">Run verification again</a>
+  <a class="btn btn-outline-danger" href="{{ url_for('tamper_demo') }}" onclick="return confirm('This intentionally changes a stored block for demonstration. Continue?')">Run tampering demonstration</a>
+</div>
+<div class="table-responsive"><table class="table table-sm table-bordered bg-white">
+<thead><tr><th>Index</th><th>Data</th><th>Previous hash</th><th>Block hash</th></tr></thead>
+<tbody>{% for b in blocks %}<tr><td>{{ b.index }}</td><td><pre class="small mb-0">{{ b.data|tojson }}</pre></td><td><code>{{ b.previous_hash[:18] }}…</code></td><td><code>{{ b.hash[:18] }}…</code></td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

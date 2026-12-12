@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | AgriTrace{% endblock %}
+{% block content %}
+<section class="hero p-4 p-md-5 rounded-4 mb-4">
+  <h1 class="display-6 fw-bold">Agricultural Product Traceability</h1>
+  <p class="lead mb-0">Track products from farm to consumer with a tamper-evident blockchain ledger.</p>
+</section>
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="stat"><div class="text-muted">Registered products</div><div class="display-6">{{ products|length }}</div></div></div>
+  <div class="col-md-4"><div class="stat"><div class="text-muted">Traceability events</div><div class="display-6">{{ event_count }}</div></div></div>
+  <div class="col-md-4"><div class="stat"><div class="text-muted">Blockchain blocks</div><div class="display-6">{{ block_count }}</div></div></div>
+</div>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="h4">Registered products</h2>
+  <a class="btn btn-success" href="{{ url_for('new_product') }}">+ Register product</a>
+</div>
+{% if products %}
+<div class="table-responsive"><table class="table table-hover bg-white align-middle">
+<thead><tr><th>Product code</th><th>Product</th><th>Farmer</th><th>Farm location</th><th></th></tr></thead>
+<tbody>{% for p in products %}
+<tr><td><code>{{ p.product_code }}</code></td><td>{{ p.name }}{% if p.variety %}<div class="small text-muted">{{ p.variety }}</div>{% endif %}</td><td>{{ p.farmer }}</td><td>{{ p.farm_location or '—' }}</td><td><a class="btn btn-sm btn-outline-success" href="{{ url_for('product_detail', code=p.product_code) }}">View</a></td></tr>
+{% endfor %}</tbody></table></div>
+{% else %}
+<div class="empty">No products registered yet. Select <b>Register product</b> to add your first item.</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} | AgriTrace{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap gap-2 align-items-start mb-3">
+  <div><h1 class="h3">{{ product.name }}</h1><code>{{ product.product_code }}</code></div>
+  <a class="btn btn-outline-success" href="{{ url_for('product_qr', code=product.product_code) }}">Download QR code</a>
+</div>
+<div class="card card-body mb-4">
+  <div class="row">
+    <div class="col-md-4"><b>Farmer:</b> {{ product.farmer }}</div>
+    <div class="col-md-4"><b>Variety:</b> {{ product.variety or '—' }}</div>
+    <div class="col-md-4"><b>Farm:</b> {{ product.farm_location or '—' }}</div>
+    <div class="col-md-4 mt-2"><b>Harvest date:</b> {{ product.harvest_date or '—' }}</div>
+  </div>
+</div>
+<h2 class="h4">Supply-chain history</h2>
+{% if events %}
+<div class="timeline mb-4">{% for e in events %}
+<div class="timeline-item"><div class="fw-semibold">{{ e.stage }} <span class="badge text-bg-light">Block #{{ e.block_index }}</span></div>
+<div>{{ e.description }}</div><div class="small text-muted">{{ e.actor }} · {{ e.location or 'Location not supplied' }} · {{ e.event_time }}</div></div>
+{% endfor %}</div>
+{% else %}<p class="text-muted">No events recorded yet.</p>{% endif %}
+<h2 class="h4 mt-4">Add supply-chain event</h2>
+<form method="post" action="{{ url_for('add_product_event', code=product.product_code) }}" class="card card-body">
+  <div class="row g-3">
+    <div class="col-md-4"><label class="form-label">Stage *</label><select class="form-select" name="stage" required><option value="">Choose stage</option><option>Production</option><option>Processing</option><option>Transportation</option><option>Storage</option><option>Sales</option></select></div>
+    <div class="col-md-8"><label class="form-label">Description *</label><input class="form-control" name="description" required placeholder="Harvested and packed in clean crates"></div>
+    <div class="col-md-6"><label class="form-label">Responsible person / organization *</label><input class="form-control" name="actor" required placeholder="Farm / processor / transporter"></div>
+    <div class="col-md-6"><label class="form-label">Location</label><input class="form-control" name="location" placeholder="Ongole"></div>
+  </div>
+  <div class="mt-3"><button class="btn btn-success">Add event to blockchain</button></div>
+</form>
+{% endblock %}
