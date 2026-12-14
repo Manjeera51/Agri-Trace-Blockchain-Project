@@ -104,3 +104,21 @@ The demo tampering route intentionally modifies a stored block and is for local 
 
 ## Research reference
 Yang, X. et al., “A Trusted Blockchain-Based Traceability System for Fruit and Vegetable Agricultural Products,” IEEE Access, vol. 9, 2021, DOI: 10.1109/ACCESS.2021.3062845.
+
+
+## Project Screenshots
+
+### 1. Dashboard
+![Dashboard](01-dashboard.webp)
+
+### 2. Register Product
+![Register Product](02-register-product.webp)
+
+### 3. Blockchain Verification
+![Blockchain Verification](03-blockchain-verification-demo.webp)
+
+### 4. Product Details and Supply Chain
+![Product Details](04-product-details-and-supply-chain.webp)
+
+### 5. QR Code
+![QR Code](05-product-qr-code.webp)
